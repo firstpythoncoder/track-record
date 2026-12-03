@@ -37,3 +37,6 @@ Revisions of published results and of the protocol, with their reasons. Committe
 | 2026-12-02 | returns/NYSE/2026/2026-11-25.csv revised | source data revised after first publication |
 | 2026-12-02 | returns/NYSE/2026/2026-11-27.csv revised | source data revised after first publication |
 | 2026-12-02 | returns/NYSE/2026/2026-11-30.csv revised | source data revised after first publication |
+| 2026-12-03 | returns/NYSE/2026/2026-11-27.csv revised | source data revised after first publication |
+| 2026-12-03 | returns/NYSE/2026/2026-11-30.csv revised | source data revised after first publication |
+| 2026-12-03 | returns/NYSE/2026/2026-12-01.csv revised | source data revised after first publication |
