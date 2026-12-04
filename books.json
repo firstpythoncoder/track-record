@@ -32,7 +32,8 @@
   "description": "Brazilian listed real-estate funds (FII), long/short, all fund types",
   "market": "B3",
   "name": "FII long and short, all funds",
-  "paper_venue": "MetaTrader 5 demo account (XP), BRL 1,000,000",
+  "paper_until": "2026-12-01",
+  "paper_venue": "MetaTrader 5 demo account (XP), BRL 1,000,000: paper traded through 2026-12-01; model only (public calculation only) from 2026-12-02",
   "start": "2026-11-18"
  },
  "A5": {
@@ -41,7 +42,8 @@
   "description": "Brazilian listed real-estate funds (FII), long only, all fund types, with a short-price hedge in 4-year DI1 futures (January contracts)",
   "market": "B3",
   "name": "FII long only, all funds, DI hedge",
-  "paper_venue": "MetaTrader 5 demo account (XP), BRL 1,000,000",
+  "paper_until": "2026-12-01",
+  "paper_venue": "MetaTrader 5 demo account (XP), BRL 1,000,000: paper traded through 2026-12-01; model only (public calculation only) from 2026-12-02",
   "start": "2026-11-18"
  },
  "A6": {
