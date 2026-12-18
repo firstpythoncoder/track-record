@@ -162,9 +162,22 @@ def write_csv(rows: list[dict], path: Path) -> None:
             w.writerow([fmt(r.get(c, "")) for c in cols])
 
 
+def recorded_id(book: str, info: dict, session: str) -> str:
+    """The id a session's weights are committed under. A book is a strategy and its history runs on across revisions;
+    a revision committed before the book had its own id is found under `recorded_as` (books.json)."""
+    for r in info.get("revisions", []):
+        if r.get("recorded_as") and r["from"] <= session <= r["through"]:
+            return r["recorded_as"]
+    return book
+
+
+def history_start(info: dict) -> str:
+    return min([info["start"]] + [r["from"] for r in info.get("revisions", []) if r.get("recorded_as")])
+
+
 def book_sessions(root: Path, book: str, info: dict) -> list[str]:
     cal = json.loads((root / "calendar.json").read_text())
-    return [s for s in cal[info["market"]]["sessions"] if s >= info["start"]]
+    return [s for s in cal[info["market"]]["sessions"] if s >= history_start(info)]
 
 
 def verify(root: Path) -> list[str]:
@@ -174,14 +187,17 @@ def verify(root: Path) -> list[str]:
         errs += check_returns_file(p)
     books = json.loads((root / "books.json").read_text()) if (root / "books.json").exists() else {}
     for book, info in books.items():
-        wdir = root / "weights" / book
-        revealed = {p.stem: json.loads(p.read_text()) for p in sorted(wdir.rglob("*.json"))} if wdir.exists() else {}
+        if info.get("public_results"):                        # its public calculation is not published yet (books.json says why)
+            continue
+        ids = {book} | {r["recorded_as"] for r in info.get("revisions", []) if r.get("recorded_as")}
+        revealed = {p.stem: json.loads(p.read_text()) for i in sorted(ids) for p in sorted((root / "weights" / i).rglob("*.json"))
+                    if recorded_id(book, info, p.stem) == i}
         if not revealed:
             continue
         missing = set()
         for m in (root / "chain").glob("*/*_*.json"):
             for c in json.loads(m.read_text()).get("missing", {}).values():
-                if c["book"] == book:
+                if c["book"] == recorded_id(book, info, c["session"]):
                     missing.add(c["session"])
         sessions = book_sessions(root, book, info)
         last = max(revealed)
