@@ -193,8 +193,18 @@ def check_reveals(commits: dict) -> int:
     return n
 
 
+def retired() -> dict[str, str]:
+    """book -> its last session in the record, for the books a manifest retired."""
+    out = {}
+    for p in manifests():
+        for b, r in json.loads(p.read_text()).get("retired", {}).items():
+            out.setdefault(b, r["after"])
+    return out
+
+
 def check_complete(commits: dict) -> None:
-    """Every session of every book since its start is a commitment or a missing entry."""
+    """Every session of every book, from its start to its retirement, is a commitment or a missing entry."""
+    ended = retired()
     books = json.loads((ROOT / "books.json").read_text()) if (ROOT / "books.json").exists() else {}
     cal = json.loads((ROOT / "calendar.json").read_text()) if (ROOT / "calendar.json").exists() else {}
     gone = set()
@@ -208,7 +218,7 @@ def check_complete(commits: dict) -> None:
     for b, info in books.items():
         sessions = cal.get(info["market"], {}).get("sessions", [])
         for s in sessions:
-            if s < info["start"] or session_open(info["market"], s) > last:
+            if s < info["start"] or s > ended.get(b, "9999") or session_open(info["market"], s) > last:
                 continue
             if (b, s) not in commits and (b, s) not in gone:
                 problem(f"{b} {s}: neither committed nor recorded as missing")
@@ -218,14 +228,14 @@ def watchdog(commits: dict, now: dt.datetime) -> None:
     """Today's sessions: each book must have a valid commitment, or a missing entry, 10 minutes after its open."""
     books = json.loads((ROOT / "books.json").read_text()) if (ROOT / "books.json").exists() else {}
     cal = json.loads((ROOT / "calendar.json").read_text())
-    gone = {}
+    gone, ended = {}, retired()
     for p in manifests():
         for c in json.loads(p.read_text()).get("missing", {}).values():
             gone[(c["book"], c["session"])] = c["reason"]
     for b, info in books.items():
         m = info["market"]
         today = now.astimezone(ZoneInfo(OPENS[m][0])).date().isoformat()
-        if today < info["start"] or today not in cal.get(m, {}).get("sessions", []) \
+        if today < info["start"] or today > ended.get(b, "9999") or today not in cal.get(m, {}).get("sessions", []) \
                 or now < session_open(m, today) + dt.timedelta(minutes=10):
             continue
         c = commits.get((b, today))

@@ -17,6 +17,25 @@
   "paper_venue": "MetaTrader 5 demo account (XP), BRL 1,000,000",
   "start": "2026-11-18"
  },
+ "A27": {
+  "benchmark": "Ibovespa (B3), for information",
+  "currency": "BRL",
+  "description": "Brazilian equities, long only",
+  "market": "B3",
+  "name": "BZ Equities",
+  "paper_venue": "MetaTrader 5 demo account (XP), BRL 2,000,000",
+  "start": "2026-12-21"
+ },
+ "A28": {
+  "benchmark": "CDI, for information",
+  "currency": "BRL",
+  "description": "Brazilian equities, long only, hedged with a short position in mini Ibovespa futures (WIN) at full notional",
+  "market": "B3",
+  "name": "BZ Equities hedged",
+  "paper_venue": "MetaTrader 5 demo account (XP), BRL 2,000,000",
+  "public_results": "weights are committed; the public calculation waits for a protocol rule for index futures",
+  "start": "2026-12-21"
+ },
  "A3": {
   "benchmark": "CDI, for information",
   "currency": "BRL",
@@ -36,6 +55,15 @@
   "paper_venue": "MetaTrader 5 demo account (XP), BRL 1,000,000: paper traded through 2026-12-01; model only (public calculation only) from 2026-12-02",
   "start": "2026-11-18"
  },
+ "A41": {
+  "benchmark": "S&P 500 total return, for information",
+  "currency": "USD",
+  "description": "US equities, long only",
+  "market": "NYSE",
+  "name": "US Equities long-only S&P 500",
+  "paper_venue": "Interactive Brokers paper account, USD 800,000",
+  "start": "2026-12-21"
+ },
  "A5": {
   "benchmark": "IFIX (B3), for information",
   "currency": "BRL",
@@ -53,6 +81,7 @@
   "market": "NYSE",
   "name": "US Equities long and short",
   "paper_venue": "none: model only (public calculation only)",
+  "retired_after": "2026-12-18",
   "start": "2026-11-18"
  },
  "A7": {
@@ -62,6 +91,7 @@
   "market": "NYSE",
   "name": "US Equities long only",
   "paper_venue": "none: model only (public calculation only)",
+  "retired_after": "2026-12-18",
   "start": "2026-11-18"
  },
  "A8": {
@@ -70,7 +100,9 @@
   "description": "US equities, a long-only portfolio extended by a long/short one, held as one combined portfolio",
   "market": "NYSE",
   "name": "US Equities short extension",
-  "paper_venue": "Interactive Brokers paper account, USD 800,000",
+  "paper_until": "2026-12-17",
+  "paper_venue": "Interactive Brokers paper account, USD 800,000: paper traded through 2026-12-17; model only (public calculation only) from 2026-12-18",
+  "retired_after": "2026-12-18",
   "start": "2026-11-18"
  }
 }
