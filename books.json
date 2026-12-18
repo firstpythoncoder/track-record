@@ -6,16 +6,19 @@
   "market": "B3",
   "name": "FII long only, brick",
   "paper_venue": "none: model only (public calculation only)",
+  "retired_after": "2026-12-18",
   "start": "2026-11-18"
  },
  "A2": {
   "benchmark": "IFIX (B3), for information",
+  "continued_as": "FII",
   "currency": "BRL",
   "description": "Brazilian listed real-estate funds (FII), long only, all fund types",
   "market": "B3",
   "name": "FII long only, all funds",
   "paper_venue": "MetaTrader 5 demo account (XP), BRL 1,000,000",
-  "start": "2026-11-18"
+  "start": "2026-11-18",
+  "through": "2026-12-18"
  },
  "A3": {
   "benchmark": "CDI, for information",
@@ -24,6 +27,7 @@
   "market": "B3",
   "name": "FII long and short, brick",
   "paper_venue": "none: model only (public calculation only)",
+  "retired_after": "2026-12-18",
   "start": "2026-11-18"
  },
  "A4": {
@@ -34,6 +38,7 @@
   "name": "FII long and short, all funds",
   "paper_until": "2026-12-01",
   "paper_venue": "MetaTrader 5 demo account (XP), BRL 1,000,000: paper traded through 2026-12-01; model only (public calculation only) from 2026-12-02",
+  "retired_after": "2026-12-18",
   "start": "2026-11-18"
  },
  "A5": {
@@ -44,6 +49,7 @@
   "name": "FII long only, all funds, DI hedge",
   "paper_until": "2026-12-01",
   "paper_venue": "MetaTrader 5 demo account (XP), BRL 1,000,000: paper traded through 2026-12-01; model only (public calculation only) from 2026-12-02",
+  "retired_after": "2026-12-18",
   "start": "2026-11-18"
  },
  "A6": {
@@ -68,14 +74,15 @@
  },
  "A8": {
   "benchmark": "S&P 500 total return, for information",
+  "continued_as": "USE",
   "currency": "USD",
   "description": "US equities, a long-only portfolio extended by a long/short one, held as one combined portfolio",
   "market": "NYSE",
   "name": "US Equities short extension",
   "paper_until": "2026-12-17",
   "paper_venue": "Interactive Brokers paper account, USD 800,000: paper traded through 2026-12-17; model only (public calculation only) from 2026-12-18",
-  "retired_after": "2026-12-18",
-  "start": "2026-11-18"
+  "start": "2026-11-18",
+  "through": "2026-12-18"
  },
  "BZE": {
   "benchmark": "Ibovespa (B3), for information",
@@ -106,6 +113,29 @@
     "description": "A27 with a short WIN future at full notional",
     "from": "2026-12-21",
     "revision": "A28"
+   }
+  ],
+  "start": "2026-12-21"
+ },
+ "FII": {
+  "benchmark": "IFIX (B3), for information",
+  "currency": "BRL",
+  "description": "Brazilian listed real-estate funds (FII), long only",
+  "market": "B3",
+  "name": "FII long-only",
+  "paper_venue": "MetaTrader 5 demo account (XP), BRL 1,000,000",
+  "revisions": [
+   {
+    "description": "long only, all fund types",
+    "from": "2026-11-18",
+    "recorded_as": "A2",
+    "revision": "A2",
+    "through": "2026-12-18"
+   },
+   {
+    "description": "long only, all fund types",
+    "from": "2026-12-21",
+    "revision": "A2"
    }
   ],
   "start": "2026-12-21"
