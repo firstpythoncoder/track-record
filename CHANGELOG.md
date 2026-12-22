@@ -93,3 +93,6 @@ Revisions of published results and of the protocol, with their reasons. Committe
 | 2026-12-19 | returns/NYSE/2026/2026-12-16.csv revised | source data revised after first publication |
 | 2026-12-19 | returns/NYSE/2026/2026-12-17.csv revised | source data revised after first publication |
 | 2026-12-21 | FII: two model inputs corrected from the 2026-12-21 commitment; one fund on hold in the paper account | A fund's share offering no longer counts once it is cancelled, and fund distributions from 2016 that were missing from the database were added. Earlier commitments stand. Separately, the paper account is not trading one fund for now. The committed weights are the model's and still include it, so the public calculation and the paper results can differ until the hold ends. |
+| 2026-12-22 | returns/NYSE/2026/2026-12-16.csv revised | source data revised after first publication |
+| 2026-12-22 | returns/NYSE/2026/2026-12-17.csv revised | source data revised after first publication |
+| 2026-12-22 | returns/NYSE/2026/2026-12-18.csv revised | source data revised after first publication |
