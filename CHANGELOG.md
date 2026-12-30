@@ -114,3 +114,7 @@ Revisions of published results and of the protocol, with their reasons. Committe
 | 2026-12-29 | returns/NYSE/2026/2026-12-23.csv revised | source data revised after first publication |
 | 2026-12-29 | returns/NYSE/2026/2026-12-24.csv revised | source data revised after first publication |
 | 2026-12-29 | results/FII/paper_daily.csv, 2026-12-28 row revised | Two orders refused in the morning and sent again were counted twice in the execution figures. filled_share goes from 0.8968 to 0.8933, bp_vs_vwap from -5.81 to -7.84 and bp_vs_close from -0.49 to -5.52. NAV, return, fills and traded value are unchanged. |
+| 2026-12-30 | returns/B3/2026/2026-12-22.csv revised | source data revised after first publication |
+| 2026-12-30 | returns/NYSE/2026/2026-12-23.csv revised | source data revised after first publication |
+| 2026-12-30 | returns/NYSE/2026/2026-12-24.csv revised | source data revised after first publication |
+| 2026-12-30 | returns/NYSE/2026/2026-12-28.csv revised | source data revised after first publication |
